@@ -1,0 +1,10 @@
+# Manual mapping from raw sheet/scheme names in AMC disclosure files to parent schemes.
+# Used when fuzzy matching is wrong or unsure. Unmatched names go to the review report;
+# they are never dropped silently.
+#
+# Format:
+# - amc: <amc slug>
+#   raw_name: "<scheme name exactly as written in the file>"
+#   scheme_slug: <parent scheme slug>
+#   note: "<why this override exists>"
+overrides: []
