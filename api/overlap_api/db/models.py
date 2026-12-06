@@ -1,4 +1,4 @@
-"""Database models (brief §5). M1 adds the fund tables; holdings tables arrive in M2.
+"""Database models (brief §5). M1 added the fund tables, M2 the holdings tables.
 
 Works on SQLite (local development) and PostgreSQL (CI and production).
 """
@@ -142,3 +142,80 @@ class DataRefresh(Base):
     status: Mapped[str] = mapped_column(String(20))  # running | ok | failed | rejected
     items: Mapped[int | None] = mapped_column(Integer)
     notes: Mapped[str | None] = mapped_column(Text)
+
+
+# ---------------------------------------------------------------- holdings (M2)
+
+
+class SnapshotStatus(StrEnum):
+    PUBLISHED = "published"  # passed validation; used by the engine
+    FAILED = "failed"  # failed validation; listed in docs/ingest_report.md
+
+
+class Security(Base):
+    """A security that appears in any fund's disclosure, keyed by ISIN when it has one."""
+
+    __tablename__ = "security"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    isin: Mapped[str | None] = mapped_column(String(12), unique=True)
+    name: Mapped[str] = mapped_column(String(300))
+    # Groups different securities of one company (characters 1-7 of an INE ISIN).
+    issuer_key: Mapped[str | None] = mapped_column(String(12), index=True)
+    instrument_type: Mapped[str] = mapped_column(String(30))
+    industry: Mapped[str | None] = mapped_column(String(120))  # one shared taxonomy
+    mcap_bucket: Mapped[str | None] = mapped_column(String(20))  # Large Cap | Mid Cap | Small Cap
+    mcap_list_version: Mapped[str | None] = mapped_column(String(40))  # which ranking list was used
+
+
+class PortfolioSnapshot(Base):
+    """One scheme's disclosed portfolio for one month-end."""
+
+    __tablename__ = "portfolio_snapshot"
+    __table_args__ = (UniqueConstraint("scheme_id", "as_of_date"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    scheme_id: Mapped[int] = mapped_column(ForeignKey("scheme.id"), index=True)
+    as_of_date: Mapped[date] = mapped_column(Date)
+    aum_cr: Mapped[Decimal | None] = mapped_column(Numeric(16, 2))  # ₹ crore
+    source_name: Mapped[str] = mapped_column(String(200))  # e.g. the AMC, or "SAMPLE fixtures"
+    source_url: Mapped[str | None] = mapped_column(String(1000))
+    file_sha256: Mapped[str | None] = mapped_column(String(64))
+    status: Mapped[SnapshotStatus] = mapped_column(_enum(SnapshotStatus, 20))
+    status_notes: Mapped[str | None] = mapped_column(Text)
+
+    holdings: Mapped[list["Holding"]] = relationship(
+        back_populates="snapshot", cascade="all, delete-orphan"
+    )
+
+
+class Holding(Base):
+    """One row of a snapshot. Cash and derivatives rows have no security."""
+
+    __tablename__ = "holding"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    snapshot_id: Mapped[int] = mapped_column(
+        ForeignKey("portfolio_snapshot.id", ondelete="CASCADE"), index=True
+    )
+    security_id: Mapped[int | None] = mapped_column(ForeignKey("security.id"), index=True)
+    name_raw: Mapped[str] = mapped_column(String(300))  # as written in the disclosure
+    instrument_type: Mapped[str] = mapped_column(String(30))
+    pct_net_assets: Mapped[Decimal] = mapped_column(Numeric(9, 4))
+    market_value_lakh: Mapped[Decimal | None] = mapped_column(Numeric(18, 4))  # ₹ lakh
+    quantity: Mapped[Decimal | None] = mapped_column(Numeric(20, 4))
+
+    snapshot: Mapped[PortfolioSnapshot] = relationship(back_populates="holdings")
+    security: Mapped[Security | None] = relationship()
+
+
+class PairOverlap(Base):
+    """Precomputed O(A,B) for equity-oriented pairs, one row per month (filled in M6)."""
+
+    __tablename__ = "pair_overlap"
+
+    scheme_a_id: Mapped[int] = mapped_column(ForeignKey("scheme.id"), primary_key=True)
+    scheme_b_id: Mapped[int] = mapped_column(ForeignKey("scheme.id"), primary_key=True)
+    as_of_date: Mapped[date] = mapped_column(Date, primary_key=True)
+    overlap_pct: Mapped[Decimal] = mapped_column(Numeric(7, 4))
+    common_count: Mapped[int] = mapped_column(Integer)

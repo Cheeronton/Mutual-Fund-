@@ -1,4 +1,7 @@
-"""Load the SAMPLE fixture funds (fixtures/sample/schemes.json) into a database.
+"""Load the SAMPLE fixture funds and portfolios into a database.
+
+Reads fixtures/sample/schemes.json (funds, plans, NAVs) and
+fixtures/sample/holdings.json (monthly portfolios, from make_holdings.py).
 
 For development and tests only. Everything loaded here is recorded with the source
 "SAMPLE fixtures" so the UI labels it SAMPLE.
@@ -22,16 +25,22 @@ from overlap_api.db.models import (
     AssetClass,
     Base,
     DataRefresh,
+    Holding,
     Nav,
     OptionType,
     PlanType,
+    PortfolioSnapshot,
     Scheme,
     SchemePlan,
+    Security,
+    SnapshotStatus,
 )
 from overlap_api.db.session import make_engine
 
 SAMPLE_SOURCE = "SAMPLE fixtures"
-FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "sample" / "schemes.json"
+FIXTURES = Path(__file__).resolve().parents[2] / "fixtures" / "sample"
+FIXTURE = FIXTURES / "schemes.json"
+HOLDINGS = FIXTURES / "holdings.json"
 
 _ASSET = {
     "Equity Scheme": AssetClass.EQUITY,
@@ -45,7 +54,7 @@ def _slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
-def load_sample(engine: Engine, fixture: Path = FIXTURE) -> None:
+def load_sample(engine: Engine, fixture: Path = FIXTURE, holdings: Path | None = HOLDINGS) -> None:
     data = json.loads(fixture.read_text(encoding="utf-8"))
     as_of = date.fromisoformat(data["as_of"])
     now = datetime.now(UTC)
@@ -78,6 +87,7 @@ def load_sample(engine: Engine, fixture: Path = FIXTURE) -> None:
                         scheme_id=scheme.id,
                         amfi_code=p["code"],
                         name_raw=f"{sch['name']} - {p['plan'].title()} Plan - {p['option'].upper() if p['option'] == 'idcw' else 'Growth'}",
+                        isin_growth=p.get("isin_growth"),
                         plan=PlanType(p["plan"]),
                         option=OptionType(p["option"]),
                         is_active=True,
@@ -95,6 +105,8 @@ def load_sample(engine: Engine, fixture: Path = FIXTURE) -> None:
                             fetched_at=now,
                         )
                     )
+        if holdings is not None:
+            _load_holdings(s, holdings)
         s.add(
             DataRefresh(
                 kind="scheme_master",
@@ -106,6 +118,47 @@ def load_sample(engine: Engine, fixture: Path = FIXTURE) -> None:
             )
         )
         s.commit()
+
+
+def _load_holdings(s: Session, path: Path) -> None:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    securities: dict[str, Security] = {}
+    for sec in data["securities"]:
+        row = Security(
+            isin=sec["isin"],
+            name=sec["name"],
+            issuer_key=sec["issuer_key"],
+            instrument_type=sec["instrument_type"],
+            industry=sec["industry"],
+            mcap_bucket=sec["mcap_bucket"],
+            mcap_list_version="SAMPLE" if sec["mcap_bucket"] else None,
+        )
+        s.add(row)
+        securities[sec["isin"]] = row
+    s.flush()
+    schemes = {sc.name: sc for sc in s.query(Scheme).all()}
+    for snap in data["snapshots"]:
+        snapshot = PortfolioSnapshot(
+            scheme_id=schemes[snap["scheme"]].id,
+            as_of_date=date.fromisoformat(snap["as_of"]),
+            aum_cr=Decimal(str(snap["aum_cr"])),
+            source_name=SAMPLE_SOURCE,
+            status=SnapshotStatus.PUBLISHED,
+        )
+        for h in snap["holdings"]:
+            pct = Decimal(str(h["pct"]))
+            sec_row = securities.get(h["isin"]) if "isin" in h else None
+            snapshot.holdings.append(
+                Holding(
+                    security_id=sec_row.id if sec_row else None,
+                    name_raw=sec_row.name if sec_row else h["name"],
+                    instrument_type=sec_row.instrument_type if sec_row else h["instrument_type"],
+                    pct_net_assets=pct,
+                    # ₹ lakh: weight * AUM (₹ crore = 100 lakh) / 100
+                    market_value_lakh=pct * snapshot.aum_cr if snapshot.aum_cr else None,
+                )
+            )
+        s.add(snapshot)
 
 
 def main() -> None:

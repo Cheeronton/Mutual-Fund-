@@ -2,7 +2,7 @@
 
 import { Link2, Trash2, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { FundMarker } from "@/components/funds/fund-chip";
 import { FundSearch } from "@/components/funds/fund-search";
@@ -10,7 +10,6 @@ import { addFundWithFeedback } from "@/components/funds/use-add-fund";
 import { SampleBadge } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { ApiError, getNav, type NavResponse } from "@/lib/api";
 import { formatDate, formatINR, formatNumber, formatPct } from "@/lib/format";
 import { fundColor, MAX_FUNDS } from "@/lib/palette";
 import {
@@ -23,49 +22,16 @@ import {
   updateHolding,
 } from "@/lib/portfolio";
 import { setPortfolio, usePortfolio } from "@/lib/portfolio-store";
+import { navValuesOf, useNavs } from "@/lib/use-navs";
 import { cn } from "@/lib/utils";
 import { SharedLinkBanner } from "./shared-link-banner";
-
-type NavState = Record<number, { data?: NavResponse; error?: string }>;
-
-/** Loads the latest NAV for every plan entered in units. */
-function useNavs(codes: number[]): NavState {
-  const [navs, setNavs] = useState<NavState>({});
-  const key = [...new Set(codes)].sort().join(",");
-  useEffect(() => {
-    const ctrl = new AbortController();
-    for (const code of key ? key.split(",").map(Number) : []) {
-      if (navs[code]?.data) continue;
-      getNav(code, ctrl.signal)
-        .then((data) => setNavs((n) => ({ ...n, [code]: { data } })))
-        .catch((e: Error) => {
-          if (e.name === "AbortError") return;
-          setNavs((n) => ({
-            ...n,
-            [code]: { error: e instanceof ApiError ? e.message : "NAV not available." },
-          }));
-        });
-    }
-    return () => ctrl.abort();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- refetch only when the set of codes changes
-  }, [key]);
-  return navs;
-}
 
 export function PortfolioBuilder() {
   const portfolio = usePortfolio();
   const { holdings, basis } = portfolio;
   const unitCodes = holdings.filter((h) => basis === "value" && h.mode === "units").map((h) => h.planCode);
   const navs = useNavs(unitCodes);
-  const navValues = useMemo(
-    () =>
-      Object.fromEntries(
-        Object.entries(navs)
-          .filter(([, v]) => v.data)
-          .map(([k, v]) => [Number(k), Number(v.data!.nav)]),
-      ),
-    [navs],
-  );
+  const navValues = useMemo(() => navValuesOf(navs), [navs]);
   const summary = summarise(portfolio, navValues);
   const [confirmClear, setConfirmClear] = useState(false);
   const anySample = holdings.some((h) => h.sample);

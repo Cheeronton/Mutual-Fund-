@@ -45,6 +45,11 @@
   --color-heat-3: var(--heat-3);
   --color-heat-4: var(--heat-4);
   --color-heat-5: var(--heat-5);
+  --color-heat-text-1: var(--heat-text-1);
+  --color-heat-text-2: var(--heat-text-2);
+  --color-heat-text-3: var(--heat-text-3);
+  --color-heat-text-4: var(--heat-text-4);
+  --color-heat-text-5: var(--heat-text-5);
 
   /* 12px card radius per the design brief. */
   --radius-sm: 6px;
@@ -100,6 +105,11 @@
   --heat-3: #6fc1b4;
   --heat-4: #2a9488;
   --heat-5: #134e4a;
+  --heat-text-1: #121417;
+  --heat-text-2: #121417;
+  --heat-text-3: #121417;
+  --heat-text-4: #121417;
+  --heat-text-5: #ffffff;
 }
 
 .dark {
@@ -132,6 +142,11 @@
   --heat-3: #1a6a62;
   --heat-4: #3fb5a6;
   --heat-5: #99e6da;
+  --heat-text-1: #e8eaed;
+  --heat-text-2: #e8eaed;
+  --heat-text-3: #e8eaed;
+  --heat-text-4: #0e1113;
+  --heat-text-5: #0e1113;
 }
 
 @layer base {

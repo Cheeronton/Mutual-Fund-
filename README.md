@@ -4,8 +4,8 @@ An educational web app that shows Indian retail investors how much their mutual 
 overlap, which stocks they really own across all their funds, and how concentrated the
 combined portfolio is. It describes; it never advises.
 
-> **Status:** M1 (funds). Fund search, fund pages and the portfolio builder work against
-> the scheme master from mfapi.in. Overlap results arrive in M2.
+> **Status:** M2 (engine). The overlap engine, holdings tables and the analysis
+> dashboard work end to end on SAMPLE portfolios. Real AMC holdings arrive in M3.
 
 ## Layout
 
@@ -48,7 +48,7 @@ VENV = C:/Users/<you>/.venvs/overlap
 | `make e2e`    | Production build of the web app, then Playwright browser tests  |
 | `make db`      | Create or upgrade the local database (Alembic migrations)       |
 | `make schemes` | Refresh the scheme master and latest NAVs from mfapi.in (slow)  |
-| `make sample`  | Load the SAMPLE fixtures into `api/data/sample.db`              |
+| `make sample`  | Load the SAMPLE funds and portfolios into `api/data/sample.db`  |
 | `make ingest`  | Monthly holdings ingest (from M3)                               |
 
 The first `make schemes` looks up about 9,400 plans at 2 requests a second, so it takes

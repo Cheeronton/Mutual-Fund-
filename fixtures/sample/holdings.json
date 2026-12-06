@@ -1,0 +1,1289 @@
+{
+ "_note": "SAMPLE data: invented portfolios for development and tests. Not real companies, weights or AUM.",
+ "source": "SAMPLE fixtures",
+ "securities": [
+  {
+   "isin": "INZ000101010",
+   "name": "Company 001",
+   "issuer_key": "INZ0001",
+   "instrument_type": "domestic_equity",
+   "industry": "Banks",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ000201010",
+   "name": "Company 002",
+   "issuer_key": "INZ0002",
+   "instrument_type": "domestic_equity",
+   "industry": "IT - Software",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ000301010",
+   "name": "Company 003",
+   "issuer_key": "INZ0003",
+   "instrument_type": "domestic_equity",
+   "industry": "Pharmaceuticals",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ000401010",
+   "name": "Company 004",
+   "issuer_key": "INZ0004",
+   "instrument_type": "domestic_equity",
+   "industry": "Automobiles",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ000501010",
+   "name": "Company 005",
+   "issuer_key": "INZ0005",
+   "instrument_type": "domestic_equity",
+   "industry": "FMCG",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ000601010",
+   "name": "Company 006",
+   "issuer_key": "INZ0006",
+   "instrument_type": "domestic_equity",
+   "industry": "Finance",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ000701010",
+   "name": "Company 007",
+   "issuer_key": "INZ0007",
+   "instrument_type": "domestic_equity",
+   "industry": "Power",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ000801010",
+   "name": "Company 008",
+   "issuer_key": "INZ0008",
+   "instrument_type": "domestic_equity",
+   "industry": "Capital Goods",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ000901010",
+   "name": "Company 009",
+   "issuer_key": "INZ0009",
+   "instrument_type": "domestic_equity",
+   "industry": "Cement",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ001001010",
+   "name": "Company 010",
+   "issuer_key": "INZ0010",
+   "instrument_type": "domestic_equity",
+   "industry": "Retailing",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ001101010",
+   "name": "Company 011",
+   "issuer_key": "INZ0011",
+   "instrument_type": "domestic_equity",
+   "industry": "Banks",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ001201010",
+   "name": "Company 012",
+   "issuer_key": "INZ0012",
+   "instrument_type": "domestic_equity",
+   "industry": "IT - Software",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ001301010",
+   "name": "Company 013",
+   "issuer_key": "INZ0013",
+   "instrument_type": "domestic_equity",
+   "industry": "Pharmaceuticals",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ001401010",
+   "name": "Company 014",
+   "issuer_key": "INZ0014",
+   "instrument_type": "domestic_equity",
+   "industry": "Automobiles",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ001501010",
+   "name": "Company 015",
+   "issuer_key": "INZ0015",
+   "instrument_type": "domestic_equity",
+   "industry": "FMCG",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ001601010",
+   "name": "Company 016",
+   "issuer_key": "INZ0016",
+   "instrument_type": "domestic_equity",
+   "industry": "Finance",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ001701010",
+   "name": "Company 017",
+   "issuer_key": "INZ0017",
+   "instrument_type": "domestic_equity",
+   "industry": "Power",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ001801010",
+   "name": "Company 018",
+   "issuer_key": "INZ0018",
+   "instrument_type": "domestic_equity",
+   "industry": "Capital Goods",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ001901010",
+   "name": "Company 019",
+   "issuer_key": "INZ0019",
+   "instrument_type": "domestic_equity",
+   "industry": "Cement",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ002001010",
+   "name": "Company 020",
+   "issuer_key": "INZ0020",
+   "instrument_type": "domestic_equity",
+   "industry": "Retailing",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ002101010",
+   "name": "Company 021",
+   "issuer_key": "INZ0021",
+   "instrument_type": "domestic_equity",
+   "industry": "Banks",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ002201010",
+   "name": "Company 022",
+   "issuer_key": "INZ0022",
+   "instrument_type": "domestic_equity",
+   "industry": "IT - Software",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ002301010",
+   "name": "Company 023",
+   "issuer_key": "INZ0023",
+   "instrument_type": "domestic_equity",
+   "industry": "Pharmaceuticals",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ002401010",
+   "name": "Company 024",
+   "issuer_key": "INZ0024",
+   "instrument_type": "domestic_equity",
+   "industry": "Automobiles",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ002501010",
+   "name": "Company 025",
+   "issuer_key": "INZ0025",
+   "instrument_type": "domestic_equity",
+   "industry": "FMCG",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ002601010",
+   "name": "Company 026",
+   "issuer_key": "INZ0026",
+   "instrument_type": "domestic_equity",
+   "industry": "Finance",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ002701010",
+   "name": "Company 027",
+   "issuer_key": "INZ0027",
+   "instrument_type": "domestic_equity",
+   "industry": "Power",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ002801010",
+   "name": "Company 028",
+   "issuer_key": "INZ0028",
+   "instrument_type": "domestic_equity",
+   "industry": "Capital Goods",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ002901010",
+   "name": "Company 029",
+   "issuer_key": "INZ0029",
+   "instrument_type": "domestic_equity",
+   "industry": "Cement",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ003001010",
+   "name": "Company 030",
+   "issuer_key": "INZ0030",
+   "instrument_type": "domestic_equity",
+   "industry": "Retailing",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ003101010",
+   "name": "Company 031",
+   "issuer_key": "INZ0031",
+   "instrument_type": "domestic_equity",
+   "industry": "Banks",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ003201010",
+   "name": "Company 032",
+   "issuer_key": "INZ0032",
+   "instrument_type": "domestic_equity",
+   "industry": "IT - Software",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ003301010",
+   "name": "Company 033",
+   "issuer_key": "INZ0033",
+   "instrument_type": "domestic_equity",
+   "industry": "Pharmaceuticals",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ003401010",
+   "name": "Company 034",
+   "issuer_key": "INZ0034",
+   "instrument_type": "domestic_equity",
+   "industry": "Automobiles",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ003501010",
+   "name": "Company 035",
+   "issuer_key": "INZ0035",
+   "instrument_type": "domestic_equity",
+   "industry": "FMCG",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ003601010",
+   "name": "Company 036",
+   "issuer_key": "INZ0036",
+   "instrument_type": "domestic_equity",
+   "industry": "Finance",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ003701010",
+   "name": "Company 037",
+   "issuer_key": "INZ0037",
+   "instrument_type": "domestic_equity",
+   "industry": "Power",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ003801010",
+   "name": "Company 038",
+   "issuer_key": "INZ0038",
+   "instrument_type": "domestic_equity",
+   "industry": "Capital Goods",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ003901010",
+   "name": "Company 039",
+   "issuer_key": "INZ0039",
+   "instrument_type": "domestic_equity",
+   "industry": "Cement",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ004001010",
+   "name": "Company 040",
+   "issuer_key": "INZ0040",
+   "instrument_type": "domestic_equity",
+   "industry": "Retailing",
+   "mcap_bucket": "Mid Cap"
+  },
+  {
+   "isin": "INZ004101010",
+   "name": "Company 041",
+   "issuer_key": "INZ0041",
+   "instrument_type": "domestic_equity",
+   "industry": "Banks",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ004201010",
+   "name": "Company 042",
+   "issuer_key": "INZ0042",
+   "instrument_type": "domestic_equity",
+   "industry": "IT - Software",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ004301010",
+   "name": "Company 043",
+   "issuer_key": "INZ0043",
+   "instrument_type": "domestic_equity",
+   "industry": "Pharmaceuticals",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ004401010",
+   "name": "Company 044",
+   "issuer_key": "INZ0044",
+   "instrument_type": "domestic_equity",
+   "industry": "Automobiles",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ004501010",
+   "name": "Company 045",
+   "issuer_key": "INZ0045",
+   "instrument_type": "domestic_equity",
+   "industry": "FMCG",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ004601010",
+   "name": "Company 046",
+   "issuer_key": "INZ0046",
+   "instrument_type": "domestic_equity",
+   "industry": "Finance",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ004701010",
+   "name": "Company 047",
+   "issuer_key": "INZ0047",
+   "instrument_type": "domestic_equity",
+   "industry": "Power",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ004801010",
+   "name": "Company 048",
+   "issuer_key": "INZ0048",
+   "instrument_type": "domestic_equity",
+   "industry": "Capital Goods",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ004901010",
+   "name": "Company 049",
+   "issuer_key": "INZ0049",
+   "instrument_type": "domestic_equity",
+   "industry": "Cement",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ005001010",
+   "name": "Company 050",
+   "issuer_key": "INZ0050",
+   "instrument_type": "domestic_equity",
+   "industry": "Retailing",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ005101010",
+   "name": "Company 051",
+   "issuer_key": "INZ0051",
+   "instrument_type": "domestic_equity",
+   "industry": "Banks",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ005201010",
+   "name": "Company 052",
+   "issuer_key": "INZ0052",
+   "instrument_type": "domestic_equity",
+   "industry": "IT - Software",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ005301010",
+   "name": "Company 053",
+   "issuer_key": "INZ0053",
+   "instrument_type": "domestic_equity",
+   "industry": "Pharmaceuticals",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ005401010",
+   "name": "Company 054",
+   "issuer_key": "INZ0054",
+   "instrument_type": "domestic_equity",
+   "industry": "Automobiles",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ005501010",
+   "name": "Company 055",
+   "issuer_key": "INZ0055",
+   "instrument_type": "domestic_equity",
+   "industry": "FMCG",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ005601010",
+   "name": "Company 056",
+   "issuer_key": "INZ0056",
+   "instrument_type": "domestic_equity",
+   "industry": "Finance",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ005701010",
+   "name": "Company 057",
+   "issuer_key": "INZ0057",
+   "instrument_type": "domestic_equity",
+   "industry": "Power",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ005801010",
+   "name": "Company 058",
+   "issuer_key": "INZ0058",
+   "instrument_type": "domestic_equity",
+   "industry": "Capital Goods",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ005901010",
+   "name": "Company 059",
+   "issuer_key": "INZ0059",
+   "instrument_type": "domestic_equity",
+   "industry": "Cement",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ006001010",
+   "name": "Company 060",
+   "issuer_key": "INZ0060",
+   "instrument_type": "domestic_equity",
+   "industry": "Retailing",
+   "mcap_bucket": "Small Cap"
+  },
+  {
+   "isin": "INZ000301029",
+   "name": "Company 003 (partly paid)",
+   "issuer_key": "INZ0003",
+   "instrument_type": "domestic_equity",
+   "industry": "Pharmaceuticals",
+   "mcap_bucket": "Large Cap"
+  },
+  {
+   "isin": "INZ0901D7015",
+   "name": "Sample Finance Ltd 7.50% NCD",
+   "issuer_key": null,
+   "instrument_type": "corporate_debt",
+   "industry": null,
+   "mcap_bucket": null
+  },
+  {
+   "isin": "INZ0902G6024",
+   "name": "Sample Government Bond 2034",
+   "issuer_key": null,
+   "instrument_type": "govt_securities",
+   "industry": null,
+   "mcap_bucket": null
+  },
+  {
+   "isin": "INFZZZ900121",
+   "name": "Demo Sample 50 Index Fund - Direct Growth (units)",
+   "issuer_key": null,
+   "instrument_type": "mf_units",
+   "industry": null,
+   "mcap_bucket": null
+  }
+ ],
+ "snapshots": [
+  {
+   "scheme": "Sample Flexi Cap Fund",
+   "as_of": "2026-11-30",
+   "aum_cr": 12500,
+   "holdings": [
+    {
+     "isin": "INZ000101010",
+     "pct": 6.67
+    },
+    {
+     "isin": "INZ000201010",
+     "pct": 5.73
+    },
+    {
+     "isin": "INZ000401010",
+     "pct": 5.41
+    },
+    {
+     "isin": "INZ000601010",
+     "pct": 5.4
+    },
+    {
+     "isin": "INZ000701010",
+     "pct": 5.17
+    },
+    {
+     "isin": "INZ000801010",
+     "pct": 5.06
+    },
+    {
+     "isin": "INZ000901010",
+     "pct": 4.94
+    },
+    {
+     "isin": "INZ001001010",
+     "pct": 4.8
+    },
+    {
+     "isin": "INZ001101010",
+     "pct": 4.49
+    },
+    {
+     "isin": "INZ001201010",
+     "pct": 4.45
+    },
+    {
+     "isin": "INZ002101010",
+     "pct": 4.03
+    },
+    {
+     "isin": "INZ002201010",
+     "pct": 3.95
+    },
+    {
+     "isin": "INZ002301010",
+     "pct": 3.86
+    },
+    {
+     "isin": "INZ002401010",
+     "pct": 3.68
+    },
+    {
+     "isin": "INZ002501010",
+     "pct": 3.63
+    },
+    {
+     "isin": "INZ002601010",
+     "pct": 3.41
+    },
+    {
+     "isin": "INZ002701010",
+     "pct": 3.36
+    },
+    {
+     "isin": "INZ002801010",
+     "pct": 3.06
+    },
+    {
+     "isin": "INZ002901010",
+     "pct": 2.07
+    },
+    {
+     "isin": "INZ003001010",
+     "pct": 2.02
+    },
+    {
+     "isin": "INZ004101010",
+     "pct": 1.95
+    },
+    {
+     "isin": "INZ004201010",
+     "pct": 1.89
+    },
+    {
+     "isin": "INZ004301010",
+     "pct": 1.52
+    },
+    {
+     "isin": "INZ004401010",
+     "pct": 1.49
+    },
+    {
+     "isin": "INZ004501010",
+     "pct": 1.46
+    },
+    {
+     "isin": "INZ000501010",
+     "pct": 1.25
+    },
+    {
+     "isin": "INZ000501010",
+     "pct": 0.75
+    },
+    {
+     "isin": "INZ000301010",
+     "pct": 1.5
+    },
+    {
+     "isin": "INZ000301029",
+     "pct": 0.5
+    },
+    {
+     "name": "TREPS and net current assets",
+     "instrument_type": "cash_equivalents",
+     "pct": 2.5
+    }
+   ]
+  },
+  {
+   "scheme": "Sample Flexi Cap Fund",
+   "as_of": "2026-10-31",
+   "aum_cr": 12100,
+   "holdings": [
+    {
+     "isin": "INZ000101010",
+     "pct": 8.94
+    },
+    {
+     "isin": "INZ000201010",
+     "pct": 8.47
+    },
+    {
+     "isin": "INZ000301010",
+     "pct": 7.53
+    },
+    {
+     "isin": "INZ000401010",
+     "pct": 7.18
+    },
+    {
+     "isin": "INZ000501010",
+     "pct": 7.08
+    },
+    {
+     "isin": "INZ000601010",
+     "pct": 5.82
+    },
+    {
+     "isin": "INZ000701010",
+     "pct": 5.63
+    },
+    {
+     "isin": "INZ000801010",
+     "pct": 5.21
+    },
+    {
+     "isin": "INZ000901010",
+     "pct": 5.01
+    },
+    {
+     "isin": "INZ001001010",
+     "pct": 4.95
+    },
+    {
+     "isin": "INZ002101010",
+     "pct": 4.55
+    },
+    {
+     "isin": "INZ002201010",
+     "pct": 4.08
+    },
+    {
+     "isin": "INZ002301010",
+     "pct": 3.88
+    },
+    {
+     "isin": "INZ002401010",
+     "pct": 3.55
+    },
+    {
+     "isin": "INZ002501010",
+     "pct": 3.19
+    },
+    {
+     "isin": "INZ002601010",
+     "pct": 2.92
+    },
+    {
+     "isin": "INZ002701010",
+     "pct": 2.71
+    },
+    {
+     "isin": "INZ002801010",
+     "pct": 2.46
+    },
+    {
+     "isin": "INZ004101010",
+     "pct": 2.21
+    },
+    {
+     "isin": "INZ004201010",
+     "pct": 1.63
+    },
+    {
+     "name": "TREPS and net current assets",
+     "instrument_type": "cash_equivalents",
+     "pct": 3.0
+    }
+   ]
+  },
+  {
+   "scheme": "Sample Large Cap Fund",
+   "as_of": "2026-11-30",
+   "aum_cr": 30400,
+   "holdings": [
+    {
+     "isin": "INZ000101010",
+     "pct": 7.15
+    },
+    {
+     "isin": "INZ000201010",
+     "pct": 6.56
+    },
+    {
+     "isin": "INZ000301010",
+     "pct": 6.45
+    },
+    {
+     "isin": "INZ000401010",
+     "pct": 6.13
+    },
+    {
+     "isin": "INZ000501010",
+     "pct": 5.58
+    },
+    {
+     "isin": "INZ000601010",
+     "pct": 5.17
+    },
+    {
+     "isin": "INZ000701010",
+     "pct": 4.88
+    },
+    {
+     "isin": "INZ000801010",
+     "pct": 4.84
+    },
+    {
+     "isin": "INZ000901010",
+     "pct": 4.13
+    },
+    {
+     "isin": "INZ001001010",
+     "pct": 4.04
+    },
+    {
+     "isin": "INZ001101010",
+     "pct": 3.98
+    },
+    {
+     "isin": "INZ001201010",
+     "pct": 3.86
+    },
+    {
+     "isin": "INZ001301010",
+     "pct": 3.59
+    },
+    {
+     "isin": "INZ001401010",
+     "pct": 3.54
+    },
+    {
+     "isin": "INZ001501010",
+     "pct": 3.49
+    },
+    {
+     "isin": "INZ001601010",
+     "pct": 3.45
+    },
+    {
+     "isin": "INZ001701010",
+     "pct": 3.25
+    },
+    {
+     "isin": "INZ001801010",
+     "pct": 3.05
+    },
+    {
+     "isin": "INZ001901010",
+     "pct": 2.92
+    },
+    {
+     "isin": "INZ002001010",
+     "pct": 2.73
+    },
+    {
+     "isin": "INZ002101010",
+     "pct": 2.61
+    },
+    {
+     "isin": "INZ002201010",
+     "pct": 2.37
+    },
+    {
+     "isin": "INZ002301010",
+     "pct": 1.58
+    },
+    {
+     "isin": "INZ002401010",
+     "pct": 1.42
+    },
+    {
+     "isin": "INZ002501010",
+     "pct": 1.23
+    },
+    {
+     "name": "TREPS and net current assets",
+     "instrument_type": "cash_equivalents",
+     "pct": 2.0
+    }
+   ]
+  },
+  {
+   "scheme": "Sample Small Cap Fund",
+   "as_of": "2026-11-30",
+   "aum_cr": 8200,
+   "holdings": [
+    {
+     "isin": "INZ003501010",
+     "pct": 6.97
+    },
+    {
+     "isin": "INZ003601010",
+     "pct": 6.49
+    },
+    {
+     "isin": "INZ003701010",
+     "pct": 6.46
+    },
+    {
+     "isin": "INZ003801010",
+     "pct": 6.15
+    },
+    {
+     "isin": "INZ003901010",
+     "pct": 6.14
+    },
+    {
+     "isin": "INZ004001010",
+     "pct": 4.79
+    },
+    {
+     "isin": "INZ004101010",
+     "pct": 4.55
+    },
+    {
+     "isin": "INZ004201010",
+     "pct": 4.26
+    },
+    {
+     "isin": "INZ004301010",
+     "pct": 4.23
+    },
+    {
+     "isin": "INZ004401010",
+     "pct": 3.83
+    },
+    {
+     "isin": "INZ004501010",
+     "pct": 3.74
+    },
+    {
+     "isin": "INZ004601010",
+     "pct": 3.57
+    },
+    {
+     "isin": "INZ004701010",
+     "pct": 3.36
+    },
+    {
+     "isin": "INZ004801010",
+     "pct": 3.34
+    },
+    {
+     "isin": "INZ004901010",
+     "pct": 3.29
+    },
+    {
+     "isin": "INZ005001010",
+     "pct": 3.29
+    },
+    {
+     "isin": "INZ005101010",
+     "pct": 3.21
+    },
+    {
+     "isin": "INZ005201010",
+     "pct": 3.01
+    },
+    {
+     "isin": "INZ005301010",
+     "pct": 2.42
+    },
+    {
+     "isin": "INZ005401010",
+     "pct": 2.18
+    },
+    {
+     "isin": "INZ005501010",
+     "pct": 2.04
+    },
+    {
+     "isin": "INZ005601010",
+     "pct": 2.02
+    },
+    {
+     "isin": "INZ005701010",
+     "pct": 1.61
+    },
+    {
+     "isin": "INZ005801010",
+     "pct": 1.51
+    },
+    {
+     "isin": "INZ005901010",
+     "pct": 1.3
+    },
+    {
+     "isin": "INZ006001010",
+     "pct": 1.24
+    },
+    {
+     "name": "TREPS and net current assets",
+     "instrument_type": "cash_equivalents",
+     "pct": 5.0
+    }
+   ]
+  },
+  {
+   "scheme": "Demo Mid Cap Fund",
+   "as_of": "2026-10-31",
+   "aum_cr": 15800,
+   "holdings": [
+    {
+     "isin": "INZ001401010",
+     "pct": 4.88
+    },
+    {
+     "isin": "INZ001501010",
+     "pct": 4.87
+    },
+    {
+     "isin": "INZ001601010",
+     "pct": 4.61
+    },
+    {
+     "isin": "INZ001701010",
+     "pct": 4.58
+    },
+    {
+     "isin": "INZ001801010",
+     "pct": 4.53
+    },
+    {
+     "isin": "INZ001901010",
+     "pct": 4.4
+    },
+    {
+     "isin": "INZ002001010",
+     "pct": 4.16
+    },
+    {
+     "isin": "INZ002101010",
+     "pct": 4.1
+    },
+    {
+     "isin": "INZ002201010",
+     "pct": 4.07
+    },
+    {
+     "isin": "INZ002301010",
+     "pct": 3.97
+    },
+    {
+     "isin": "INZ002401010",
+     "pct": 3.93
+    },
+    {
+     "isin": "INZ002501010",
+     "pct": 3.85
+    },
+    {
+     "isin": "INZ002601010",
+     "pct": 3.36
+    },
+    {
+     "isin": "INZ002701010",
+     "pct": 3.2
+    },
+    {
+     "isin": "INZ002801010",
+     "pct": 2.92
+    },
+    {
+     "isin": "INZ002901010",
+     "pct": 2.74
+    },
+    {
+     "isin": "INZ003001010",
+     "pct": 2.59
+    },
+    {
+     "isin": "INZ003101010",
+     "pct": 2.55
+    },
+    {
+     "isin": "INZ003201010",
+     "pct": 2.54
+    },
+    {
+     "isin": "INZ003301010",
+     "pct": 2.5
+    },
+    {
+     "isin": "INZ003401010",
+     "pct": 2.44
+    },
+    {
+     "isin": "INZ003501010",
+     "pct": 2.43
+    },
+    {
+     "isin": "INZ003601010",
+     "pct": 2.4
+    },
+    {
+     "isin": "INZ003701010",
+     "pct": 2.31
+    },
+    {
+     "isin": "INZ003801010",
+     "pct": 2.29
+    },
+    {
+     "isin": "INZ003901010",
+     "pct": 2.21
+    },
+    {
+     "isin": "INZ004001010",
+     "pct": 1.77
+    },
+    {
+     "isin": "INZ004101010",
+     "pct": 1.69
+    },
+    {
+     "isin": "INZ004201010",
+     "pct": 1.6
+    },
+    {
+     "isin": "INZ004301010",
+     "pct": 1.57
+    },
+    {
+     "isin": "INZ004401010",
+     "pct": 1.07
+    },
+    {
+     "isin": "INZ004501010",
+     "pct": 0.87
+    },
+    {
+     "name": "TREPS and net current assets",
+     "instrument_type": "cash_equivalents",
+     "pct": 3.0
+    }
+   ]
+  },
+  {
+   "scheme": "Demo Balanced Advantage Fund",
+   "as_of": "2026-10-31",
+   "aum_cr": 22000,
+   "holdings": [
+    {
+     "isin": "INZ000101010",
+     "pct": 9.0
+    },
+    {
+     "isin": "INZ000201010",
+     "pct": 7.51
+    },
+    {
+     "isin": "INZ000301010",
+     "pct": 7.04
+    },
+    {
+     "isin": "INZ000401010",
+     "pct": 5.48
+    },
+    {
+     "isin": "INZ000501010",
+     "pct": 4.78
+    },
+    {
+     "isin": "INZ000601010",
+     "pct": 4.62
+    },
+    {
+     "isin": "INZ000701010",
+     "pct": 4.38
+    },
+    {
+     "isin": "INZ000801010",
+     "pct": 4.09
+    },
+    {
+     "isin": "INZ000901010",
+     "pct": 3.06
+    },
+    {
+     "isin": "INZ001001010",
+     "pct": 2.94
+    },
+    {
+     "isin": "INZ001101010",
+     "pct": 2.05
+    },
+    {
+     "isin": "INZ001201010",
+     "pct": 1.98
+    },
+    {
+     "isin": "INZ001301010",
+     "pct": 1.88
+    },
+    {
+     "isin": "INZ001401010",
+     "pct": 1.63
+    },
+    {
+     "isin": "INZ001501010",
+     "pct": 1.56
+    },
+    {
+     "isin": "INZ0901D7015",
+     "pct": 18.0
+    },
+    {
+     "isin": "INZ0902G6024",
+     "pct": 10.0
+    },
+    {
+     "isin": "INFZZZ900121",
+     "pct": 6.0
+    },
+    {
+     "name": "Index futures (hedge)",
+     "instrument_type": "derivatives",
+     "pct": 1.5
+    },
+    {
+     "name": "TREPS and net current assets",
+     "instrument_type": "cash_equivalents",
+     "pct": 2.5
+    }
+   ]
+  },
+  {
+   "scheme": "Demo Sample 50 Index Fund",
+   "as_of": "2026-10-31",
+   "aum_cr": 4300,
+   "holdings": [
+    {
+     "isin": "INZ000101010",
+     "pct": 9.48
+    },
+    {
+     "isin": "INZ000201010",
+     "pct": 9.0
+    },
+    {
+     "isin": "INZ000301010",
+     "pct": 8.53
+    },
+    {
+     "isin": "INZ000401010",
+     "pct": 8.05
+    },
+    {
+     "isin": "INZ000501010",
+     "pct": 7.58
+    },
+    {
+     "isin": "INZ000601010",
+     "pct": 7.11
+    },
+    {
+     "isin": "INZ000701010",
+     "pct": 6.63
+    },
+    {
+     "isin": "INZ000801010",
+     "pct": 6.16
+    },
+    {
+     "isin": "INZ000901010",
+     "pct": 5.69
+    },
+    {
+     "isin": "INZ001001010",
+     "pct": 5.21
+    },
+    {
+     "isin": "INZ001101010",
+     "pct": 4.74
+    },
+    {
+     "isin": "INZ001201010",
+     "pct": 4.26
+    },
+    {
+     "isin": "INZ001301010",
+     "pct": 3.79
+    },
+    {
+     "isin": "INZ001401010",
+     "pct": 3.32
+    },
+    {
+     "isin": "INZ001501010",
+     "pct": 2.84
+    },
+    {
+     "isin": "INZ001601010",
+     "pct": 2.37
+    },
+    {
+     "isin": "INZ001701010",
+     "pct": 1.9
+    },
+    {
+     "isin": "INZ001801010",
+     "pct": 1.42
+    },
+    {
+     "isin": "INZ001901010",
+     "pct": 0.95
+    },
+    {
+     "isin": "INZ002001010",
+     "pct": 0.47
+    },
+    {
+     "name": "TREPS and net current assets",
+     "instrument_type": "cash_equivalents",
+     "pct": 0.5
+    }
+   ]
+  }
+ ]
+}

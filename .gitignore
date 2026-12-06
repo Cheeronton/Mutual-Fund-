@@ -23,3 +23,6 @@ local.mk
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local editor and assistant settings
+.claude/
