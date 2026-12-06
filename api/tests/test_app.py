@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 
-from app.config import Settings
-from app.main import create_app
+from overlap_api.config import Settings
+from overlap_api.main import create_app
 
 WEB = "http://localhost:3000"
 
@@ -22,7 +22,10 @@ def test_cors_rejects_other_origins(client: TestClient) -> None:
     assert "access-control-allow-origin" not in r.headers
     pre = client.options(
         "/health",
-        headers={"Origin": "https://evil.example", "Access-Control-Request-Method": "GET"},
+        headers={
+            "Origin": "https://evil.example",
+            "Access-Control-Request-Method": "GET",
+        },
     )
     assert pre.status_code == 400
 
@@ -51,7 +54,7 @@ def test_cors_origins_parsing() -> None:
 
 
 def test_rate_limit_resets_each_window() -> None:
-    from app.ratelimit import FixedWindowLimiter, parse_limit
+    from overlap_api.ratelimit import FixedWindowLimiter, parse_limit
 
     now = [0.0]
     lim = FixedWindowLimiter(2, 60, clock=lambda: now[0])
@@ -65,7 +68,7 @@ def test_rate_limit_resets_each_window() -> None:
 def test_rate_limit_spec_rejected() -> None:
     import pytest
 
-    from app.ratelimit import parse_limit
+    from overlap_api.ratelimit import parse_limit
 
     with pytest.raises(ValueError):
         parse_limit("lots")

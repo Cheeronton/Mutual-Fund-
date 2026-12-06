@@ -1,0 +1,7 @@
+# Manual fixes for grouping plans into parent schemes, when the name rules in
+# overlap_pipeline/schemes/naming.py get a plan wrong. See docs/scheme_mapping_report.md.
+#
+# - amfi_code: 123456
+#   scheme_name: "Exact parent scheme name"
+#   note: "why"
+overrides: []

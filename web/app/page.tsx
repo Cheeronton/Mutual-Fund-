@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Container, Grid } from "@/components/layout/container";
 import { EmptyState } from "@/components/layout/page-header";
-import { Button } from "@/components/ui/button";
+import { FundPicker } from "@/components/funds/fund-picker";
 import { site } from "@/lib/site";
 
 const steps = [
@@ -34,30 +34,8 @@ export default function HomePage() {
           each fund&apos;s latest monthly disclosure.
         </p>
 
-        <form role="search" action="/" className="mt-8 max-w-2xl">
-          <label htmlFor="hero-search" className="mb-2 block text-sm font-medium">
-            Search for a fund
-          </label>
-          <input
-            id="hero-search"
-            name="q"
-            type="search"
-            autoComplete="off"
-            placeholder="e.g. a flexi cap fund or an AMC name"
-            className="transition-ui h-12 w-full rounded-xl border border-input bg-card px-4 text-base placeholder:text-muted-foreground focus-visible:border-ring"
-          />
-        </form>
-
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Button asChild size="lg" className="h-10 px-4">
-            <Link href="/portfolio">Check overlap</Link>
-          </Button>
-          <Button asChild size="lg" variant="outline" className="h-10 px-4">
-            <Link href="/portfolio#cas">Upload CAS statement</Link>
-          </Button>
-          <Button asChild size="lg" variant="outline" className="h-10 px-4">
-            <Link href="/portfolio#csv">Import CSV</Link>
-          </Button>
+        <div className="mt-8">
+          <FundPicker />
         </div>
       </section>
 

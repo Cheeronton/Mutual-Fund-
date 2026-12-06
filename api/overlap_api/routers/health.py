@@ -3,7 +3,7 @@ from typing import Literal
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from app import __version__
+from overlap_api import __version__
 
 router = APIRouter(tags=["meta"])
 

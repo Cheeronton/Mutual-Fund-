@@ -1,24 +1,31 @@
-name: Daily NAV refresh
+name: Scheme master and NAV refresh
 
-# Disabled until M1 implements the job. To enable, uncomment the schedule.
+# Manual only for now. The job needs a persistent database: set the
+# DATABASE_URL repository secret (chosen in M7), then uncomment the schedule.
+# Source: mfapi.in only (see docs/decisions/0002-m1-fund-data-source.md).
 on:
   # schedule:
-  #   - cron: "30 17 * * *" # 23:00 IST, after AMFI publishes the day's NAVs
+  #   - cron: "30 0 * * *" # 06:00 IST, matching the API's NAV freshness cutoff
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  nav:
+  schemes:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: pipeline
+    timeout-minutes: 300
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: python -m pip install -e .
-      - run: python -m overlap_pipeline nav
+      - run: python -m pip install -e api -e pipeline
+      - name: Stop if no database is configured
+        run: test -n "$DATABASE_URL" || { echo "DATABASE_URL secret is not set"; exit 1; }
+      - run: alembic upgrade head
+        working-directory: api
+      - run: python -m overlap_pipeline schemes --rate 2
+        working-directory: pipeline

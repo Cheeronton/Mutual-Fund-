@@ -5,7 +5,7 @@
             │  daily NAV refresh   monthly holdings ingest │
             └──────────────┬───────────────────────────────┘
                            ▼
-mfapi.in / AMFI ──►  /pipeline (Python) ──► PostgreSQL ◄── /api (FastAPI) ◄── /web (Next.js)
+mfapi.in ─────────►  /pipeline (Python) ──► PostgreSQL ◄── /api (FastAPI) ◄── /web (Next.js)
 AMC disclosures ──►  adapters, validation,               overlap engine,      pages, charts,
                      mapping, raw-file store             search, CAS parse    localStorage
 ```
