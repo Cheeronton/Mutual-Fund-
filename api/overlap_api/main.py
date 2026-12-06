@@ -2,15 +2,19 @@
 
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.orm import sessionmaker
 from starlette.middleware.base import RequestResponseEndpoint
 
-from app import __version__
-from app.config import Settings, get_settings
-from app.ratelimit import FixedWindowLimiter, RateLimitMiddleware, parse_limit
-from app.routers import health
+from overlap_api import __version__
+from overlap_api.config import Settings, get_settings
+from overlap_api.db.session import make_engine
+from overlap_api.funds.nav import Fetcher, mfapi_fetcher
+from overlap_api.funds.service import IndexCache
+from overlap_api.ratelimit import FixedWindowLimiter, RateLimitMiddleware, parse_limit
+from overlap_api.routers import funds, health
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, nav_fetcher: Fetcher | None = None) -> FastAPI:
     settings = settings or get_settings()
     is_prod = settings.app_env == "production"
 
@@ -28,7 +32,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(
         RateLimitMiddleware,
         limiter=FixedWindowLimiter(limit, window),
-        exempt=frozenset({"/health"}) if settings.app_env == "production" else frozenset(),
+        exempt=(frozenset({"/health"}) if settings.app_env == "production" else frozenset()),
     )
 
     app.add_middleware(
@@ -48,7 +52,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         response.headers.setdefault("Cache-Control", "no-store")
         return response
 
+    engine = make_engine(settings.database_url)
+    app.state.sessionmaker = sessionmaker(bind=engine, expire_on_commit=False)
+    app.state.index_cache = IndexCache()
+    app.state.nav_fetcher = nav_fetcher or mfapi_fetcher(
+        settings.mfapi_base_url, settings.source_user_agent
+    )
+
     app.include_router(health.router)
+    app.include_router(funds.router)
     return app
 
 

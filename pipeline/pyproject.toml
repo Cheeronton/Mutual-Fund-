@@ -42,3 +42,6 @@ ignore = ["E501"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
+# The pipeline shares the database models in ../api (installed alongside it).
+mypy_path = "../api"
+plugins = ["pydantic.mypy"]

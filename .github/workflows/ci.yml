@@ -28,14 +28,26 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: api/pyproject.toml
+      - name: Install the API for browser tests
+        run: python -m pip install -e ../api
       - run: npm ci
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8001
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8001
+          E2E_PYTHON: python
       - if: failure()
         uses: actions/upload-artifact@v7
         with:
@@ -48,8 +60,8 @@ jobs:
     strategy:
       matrix:
         package:
-          - { dir: api, src: "app tests" }
-          - { dir: pipeline, src: "overlap_pipeline tests" }
+          - { dir: api, src: "overlap_api tests", extra: "" }
+          - { dir: pipeline, src: "overlap_pipeline tests", extra: "-e ../api" }
     defaults:
       run:
         working-directory: ${{ matrix.package.dir }}
@@ -59,9 +71,11 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: ${{ matrix.package.dir }}/pyproject.toml
+          cache-dependency-path: |
+            api/pyproject.toml
+            ${{ matrix.package.dir }}/pyproject.toml
       - run: python -m pip install --upgrade pip
-      - run: python -m pip install -e ".[dev]"
+      - run: python -m pip install ${{ matrix.package.extra }} -e ".[dev]"
       - run: ruff check .
       - run: black --check .
       - run: mypy ${{ matrix.package.src }}

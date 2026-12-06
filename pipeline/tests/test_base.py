@@ -56,9 +56,11 @@ def test_adapter_contract() -> None:
 def test_overrides_file_is_valid_yaml() -> None:
     data = yaml.safe_load((MAPPINGS / "scheme_overrides.yaml").read_text(encoding="utf-8"))
     assert data == {"overrides": []}
+    plans = yaml.safe_load((MAPPINGS / "plan_overrides.yaml").read_text(encoding="utf-8"))
+    assert plans == {"overrides": []}
 
 
 def test_cli_reports_unimplemented_jobs() -> None:
-    assert main(["nav"]) == 2
+    assert main(["holdings"]) == 2
     with pytest.raises(SystemExit):
         main(["unknown"])

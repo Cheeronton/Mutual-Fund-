@@ -1,0 +1,64 @@
+{
+  "_note": "SAMPLE data: invented funds for development and tests. Not real schemes, NAVs or fund houses.",
+  "as_of": "2026-12-04",
+  "amcs": [
+    {
+      "name": "Sample Mutual Fund",
+      "schemes": [
+        {
+          "name": "Sample Flexi Cap Fund",
+          "category": "Equity Scheme - Flexi Cap Fund",
+          "plans": [
+            { "code": 900001, "plan": "direct", "option": "growth", "nav": "101.25000" },
+            { "code": 900002, "plan": "regular", "option": "growth", "nav": "95.10000" },
+            { "code": 900003, "plan": "direct", "option": "idcw", "nav": "40.00000" }
+          ]
+        },
+        {
+          "name": "Sample Large Cap Fund",
+          "category": "Equity Scheme - Large Cap Fund",
+          "plans": [
+            { "code": 900011, "plan": "direct", "option": "growth", "nav": "55.50000" },
+            { "code": 900012, "plan": "regular", "option": "growth", "nav": "51.00000" }
+          ]
+        },
+        {
+          "name": "Sample Small Cap Fund",
+          "category": "Equity Scheme - Small Cap Fund",
+          "plans": [
+            { "code": 900021, "plan": "direct", "option": "growth", "nav": "210.00000" },
+            { "code": 900022, "plan": "regular", "option": "growth", "nav": "190.40000" }
+          ]
+        },
+        {
+          "name": "Sample Liquid Fund",
+          "category": "Debt Scheme - Liquid Fund",
+          "plans": [{ "code": 900031, "plan": "direct", "option": "growth", "nav": "3000.00000" }]
+        }
+      ]
+    },
+    {
+      "name": "Demo Asset Mutual Fund",
+      "schemes": [
+        {
+          "name": "Demo Mid Cap Fund",
+          "category": "Equity Scheme - Mid Cap Fund",
+          "plans": [
+            { "code": 900101, "plan": "direct", "option": "growth", "nav": "77.70000" },
+            { "code": 900102, "plan": "regular", "option": "growth", "nav": "70.00000" }
+          ]
+        },
+        {
+          "name": "Demo Balanced Advantage Fund",
+          "category": "Hybrid Scheme - Dynamic Asset Allocation or Balanced Advantage",
+          "plans": [{ "code": 900111, "plan": "direct", "option": "growth", "nav": "25.00000" }]
+        },
+        {
+          "name": "Demo Nifty 50 Index Fund",
+          "category": "Other Scheme - Index Funds",
+          "plans": [{ "code": 900121, "plan": "direct", "option": "growth", "nav": "15.00000" }]
+        }
+      ]
+    }
+  ]
+}
