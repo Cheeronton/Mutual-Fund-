@@ -12,7 +12,7 @@ const url = `sqlite:///${db}`;
 const env = {
   ...process.env,
   DATABASE_URL: url,
-  WEB_ORIGINS: "http://localhost:3100",
+  WEB_ORIGINS: process.env.E2E_WEB_ORIGINS || "http://localhost:3100",
   RATE_LIMIT_DEFAULT: "1000/minute",
   APP_ENV: "test",
 };

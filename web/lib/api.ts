@@ -43,10 +43,13 @@ export class ApiError extends Error {
   }
 }
 
-async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
+async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   let r: Response;
   try {
-    r = await fetch(`${API_URL}${path}`, { signal, headers: { Accept: "application/json" } });
+    r = await fetch(`${API_URL}${path}`, {
+      ...init,
+      headers: { Accept: "application/json", ...(init.body ? { "Content-Type": "application/json" } : {}) },
+    });
   } catch (e) {
     if ((e as Error).name === "AbortError") throw e;
     throw new ApiError("Can't reach the fund data service. Check your connection and try again.", 0);
@@ -62,6 +65,14 @@ async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
     throw new ApiError(detail, r.status);
   }
   return (await r.json()) as T;
+}
+
+function get<T>(path: string, signal?: AbortSignal) {
+  return request<T>(path, { signal });
+}
+
+export function post<T>(path: string, body: unknown, signal?: AbortSignal) {
+  return request<T>(path, { method: "POST", body: JSON.stringify(body), signal });
 }
 
 export function searchFunds(
